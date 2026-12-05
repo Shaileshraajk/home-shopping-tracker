@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#27245e">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<title>Home Shopping Tracker 2026</title>
+<style>
+:root{--bg:#f4f6fb;--card:#fff;--ink:#172033;--muted:#6b7280;--line:#e7eaf1;--accent:#6658d3;--accent2:#8b7cf6;--green:#16865c;--amber:#b7791f;--red:#c24152;--shadow:0 8px 28px rgba(25,35,65,.07)}
+*{box-sizing:border-box}body{margin:0;padding-bottom:env(safe-area-inset-bottom);background:var(--bg);color:var(--ink);font:15px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+header{background:linear-gradient(120deg,#27245e,#6558d3 65%,#9285f4);color:white;padding:30px 20px 42px}
+.wrap{max-width:1100px;margin:auto}header .top{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
+.eyebrow{font-size:12px;text-transform:uppercase;letter-spacing:.14em;opacity:.8;font-weight:700}
+h1{font-size:clamp(25px,4vw,36px);margin:7px 0 8px;letter-spacing:-.03em}
+header p{margin:0;color:#e6e4ff;max-width:620px}
+.pill{border:1px solid #ffffff55;background:#ffffff18;border-radius:999px;padding:9px 13px;font-size:13px;font-weight:600}
+main{max-width:1100px;margin:-23px auto 50px;padding:0 18px}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.metric,.panel,.item{background:var(--card);border:1px solid var(--line);border-radius:17px;box-shadow:var(--shadow)}
+.metric{padding:19px}.metric label{display:block;color:var(--muted);font-size:12px;font-weight:600;margin-bottom:8px}.metric strong{font-size:clamp(20px,3vw,27px);letter-spacing:-.04em}.metric small{display:block;color:var(--muted);margin-top:5px;font-size:12px}
+.panel{padding:22px;margin-top:18px}.panelhead{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+h2{font-size:18px;margin:0;letter-spacing:-.02em}.sub{font-size:13px;color:var(--muted);margin:5px 0 0}
+.progress{height:10px;background:#ececf7;border-radius:999px;overflow:hidden;margin:17px 0 9px}.bar{height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:999px;transition:width .2s}
+.progressmeta{display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}
+.budgetrow{display:flex;align-items:center;gap:10px;margin-top:18px;flex-wrap:wrap}.budgetrow label{font-size:13px;color:var(--muted);font-weight:600}
+input,select,button{font:inherit}input,select{border:1px solid #dfe3ee;border-radius:10px;padding:10px 11px;background:#fff;color:var(--ink);min-width:0;width:100%;outline:none}
+input:focus,select:focus{border-color:var(--accent);box-shadow:0 0 0 3px #6658d31a}
+.budgetrow input{width:180px}.tools{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}
+button{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:10px;padding:10px 13px;cursor:pointer;font-weight:600;font-size:13px}
+button.primary{background:var(--accent);color:#fff;border-color:var(--accent)}button:hover{filter:brightness(.97)}
+.itemshead{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin:25px 2px 13px}
+.filters{display:flex;gap:8px;flex-wrap:wrap}.filters select{width:auto;min-width:130px}
+.items{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.item{padding:17px;box-shadow:none}.itemtop{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.itemname{font-weight:750;font-size:16px}.range{font-size:12px;color:var(--muted);margin-top:4px}
+.priority{font-size:11px;font-weight:700;border-radius:999px;padding:5px 9px;white-space:nowrap}
+.priority.High{background:#fff0df;color:#a45b0b}.priority.Medium{background:#eeedff;color:#5b4bc4}.priority.Low{background:#e9f6ef;color:#26764f}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:15px}.field label{display:block;font-size:11px;color:var(--muted);font-weight:700;margin-bottom:6px}
+.status.Purchased{color:var(--green);font-weight:700}.status.Planning{color:var(--amber);font-weight:700}
+.footer{font-size:12px;color:var(--muted);text-align:center;margin:22px 0 0}
+.empty{background:white;border:1px dashed #ccd1e0;border-radius:14px;padding:30px;text-align:center;color:var(--muted);grid-column:1/-1}
+@media(max-width:760px){.metrics{grid-template-columns:repeat(2,1fr)}.items{grid-template-columns:1fr}main{padding:0 12px}.panel{padding:17px}.metric{padding:15px}}
+@media(max-width:380px){.metrics{gap:9px}.metric strong{font-size:20px}}
+</style>
+</head>
+<body>
+<header><div class="wrap top">
+  <div><div class="eyebrow">Personal home project</div><h1>Home Shopping Tracker</h1><p>Plan the essentials, track purchases and stay within your budget.</p></div>
+  <div class="pill">Target · 31 Dec 2026</div>
+</div></header>
+<main>
+  <section class="metrics">
+    <div class="metric"><label>Estimated total</label><strong id="total">₹0</strong><small>Current planned prices</small></div>
+    <div class="metric"><label>Already spent</label><strong id="spent">₹0</strong><small>Marked as purchased</small></div>
+    <div class="metric"><label>Budget remaining</label><strong id="remaining">₹0</strong><small id="budgethint">Against your budget</small></div>
+    <div class="metric"><label>Items purchased</label><strong id="count">0 / 12</strong><small id="countsub">Purchase progress</small></div>
+  </section>
+  <section class="panel">
+    <div class="panelhead"><div><h2>Budget & progress</h2><p class="sub">Your tracker saves changes automatically in this browser.</p></div><span id="percent">0% complete</span></div>
+    <div class="progress"><div class="bar" id="bar"></div></div>
+    <div class="progressmeta"><span id="progressleft">0 purchased</span><span>12 items</span></div>
+    <div class="budgetrow"><label for="budget">Total budget (₹)</label><input id="budget" type="number" min="0" step="1000" value="150000"><span class="sub">Change this to your target budget.</span></div>
+    <div class="tools"><button class="primary" id="export">Export backup (JSON)</button><button id="reset">Reset tracker</button></div>
+  </section>
+  <div class="itemshead"><div><h2>Your shopping list</h2><p class="sub">Edit the price and status as you plan or buy each item.</p></div>
+    <div class="filters"><select id="filter"><option value="All">All items</option><option>Not started</option><option>Planning</option><option>Purchased</option></select><select id="sort"><option value="priority">Priority</option><option value="price-high">Price: high to low</option><option value="price-low">Price: low to high</option><option value="name">Name</option></select></div>
+  </div>
+  <section class="items" id="items"></section>
+  <p class="footer">Estimates are rough India retail planning ranges. Actual prices vary by brand, size, installation and offers. Your data stays in this browser unless you export a backup.</p>
+</main>
+<script>
+const defaults=[
+{name:"Shelf",priority:"High",low:1000,high:6000,price:3000,status:"Not started"},
+{name:"Kitchen screen",priority:"High",low:1000,high:5000,price:3000,status:"Not started"},
+{name:"Spice rack",priority:"High",low:300,high:2000,price:800,status:"Not started"},
+{name:"Water can holder",priority:"High",low:500,high:3000,price:1500,status:"Not started"},
+{name:"Can dispenser",priority:"Medium",low:500,high:2000,price:1200,status:"Not started"},
+{name:"Mixie",priority:"High",low:2500,high:8000,price:4500,status:"Not started"},
+{name:"Grinder",priority:"Medium",low:3000,high:10000,price:6000,status:"Not started"},
+{name:"Dishwasher",priority:"Medium",low:22000,high:55000,price:40000,status:"Not started"},
+{name:"Cleaning robot",priority:"Medium",low:12000,high:40000,price:25000,status:"Not started"},
+{name:"TV",priority:"Medium",low:25000,high:70000,price:45000,status:"Not started"},
+{name:"Sound system",priority:"Low",low:5000,high:30000,price:15000,status:"Not started"},
+{name:"Decor lights",priority:"Low",low:500,high:8000,price:2500,status:"Not started"}];
+const key="home-shopping-tracker-2026-v1";
+let state;
+try{const saved=JSON.parse(localStorage.getItem(key));state=saved&&Array.isArray(saved.items)?saved:{items:defaults.map(x=>({...x})),budget:150000}}catch(e){state={items:defaults.map(x=>({...x})),budget:150000}}
+const money=n=>"₹"+Math.round(Number(n)||0).toLocaleString("en-IN");
+const save=()=>localStorage.setItem(key,JSON.stringify(state));
+const $=id=>document.getElementById(id);
+function render(){
+ const items=state.items, total=items.reduce((s,x)=>s+(+x.price||0),0), purchased=items.filter(x=>x.status==="Purchased"),spent=purchased.reduce((s,x)=>s+(+x.price||0),0),budget=+state.budget||0,remain=budget-spent,pct=items.length?Math.round(purchased.length/items.length*100):0;
+ $("total").textContent=money(total);$("spent").textContent=money(spent);$("remaining").textContent=money(remain);$("remaining").style.color=remain<0?"var(--red)":"";
+ $("budgethint").textContent=remain<0?"Over budget by "+money(-remain):"Against your budget";
+ $("count").textContent=purchased.length+" / "+items.length;$("countsub").textContent=pct+"% of items completed";
+ $("percent").textContent=pct+"% complete";$("bar").style.width=pct+"%";$("progressleft").textContent=purchased.length+" purchased";
+ $("budget").value=state.budget;
+ let list=items.map((x,i)=>({...x,index:i})),f=$("filter").value,s=$("sort").value;
+ if(f!=="All")list=list.filter(x=>x.status===f);
+ if(s==="price-high")list.sort((a,b)=>b.price-a.price);else if(s==="price-low")list.sort((a,b)=>a.price-b.price);else if(s==="name")list.sort((a,b)=>a.name.localeCompare(b.name));else list.sort((a,b)=>({High:0,Medium:1,Low:2}[a.priority]-({High:0,Medium:1,Low:2}[b.priority])));
+ $("items").innerHTML="";
+ if(!list.length){$("items").innerHTML='<div class="empty">No items match this filter.</div>';return}
+ list.forEach(x=>{
+  const card=document.createElement("article");card.className="item";
+  card.innerHTML=`<div class="itemtop"><div><div class="itemname"></div><div class="range"></div></div><span class="priority"></span></div><div class="fields"><div class="field"><label>Planned price (₹)</label><input type="number" min="0" step="100" class="price"></div><div class="field"><label>Priority</label><select class="prioritysel"><option>High</option><option>Medium</option><option>Low</option></select></div><div class="field" style="grid-column:1/-1"><label>Purchase status</label><select class="statussel"><option>Not started</option><option>Planning</option><option>Purchased</option></select></div></div>`;
+  card.querySelector(".itemname").textContent=x.name;card.querySelector(".range").textContent="Estimate: "+money(x.low)+" – "+money(x.high);card.querySelector(".priority").textContent=x.priority+" priority";card.querySelector(".priority").classList.add(x.priority);
+  const price=card.querySelector(".price");price.value=x.price;price.addEventListener("change",()=>{state.items[x.index].price=Math.max(0,+price.value||0);save();render()});
+  const pr=card.querySelector(".prioritysel");pr.value=x.priority;pr.addEventListener("change",()=>{state.items[x.index].priority=pr.value;save();render()});
+  const st=card.querySelector(".statussel");st.value=x.status;st.addEventListener("change",()=>{state.items[x.index].status=st.value;save();render()});
+  $("items").appendChild(card);
+ });
+}
+$("budget").addEventListener("change",e=>{state.budget=Math.max(0,+e.target.value||0);save();render()});
+$("filter").addEventListener("change",render);$("sort").addEventListener("change",render);
+$("reset").addEventListener("click",()=>{if(confirm("Reset all prices, priorities, statuses and budget to the starting values?")){state={items:defaults.map(x=>({...x})),budget:150000};save();render()}});
+$("export").addEventListener("click",()=>{const blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="home-shopping-tracker-backup.json";a.click();URL.revokeObjectURL(url)});
+render();
+</script>
+<script>
+if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+}
+</script>
+</body>
+</html>
